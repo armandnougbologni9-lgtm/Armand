@@ -32,8 +32,7 @@ export default function AboutPage() {
       <section className="bg-white py-12 md:py-20">
         <div className="mx-auto grid max-w-[1200px] items-center gap-14 px-6 md:px-12 lg:grid-cols-2">
           <Reveal>
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden rounded-[32px] border border-primary/15 bg-white p-2">
-              <div aria-hidden className="absolute inset-2 rounded-[24px] border border-primary/10" />
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden rounded-[32px] bg-white p-2">
               <div className="absolute inset-2 overflow-hidden rounded-[24px] bg-white">
                 <Image
                   src={site.photos.desktop}

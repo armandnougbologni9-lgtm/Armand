@@ -66,7 +66,6 @@ function HeroDesktop() {
         </div>
 
         <div className="relative min-h-[520px] overflow-hidden bg-white md:min-h-0">
-          <div aria-hidden className="absolute inset-4 rounded-[28px] border border-primary/10" />
           <div className="absolute inset-4 overflow-hidden rounded-[28px] bg-white">
             <Image
               src={site.photos.desktop}
@@ -106,8 +105,8 @@ function HeroMobile() {
           {site.mission}
         </p>
 
-        <div className="relative mx-auto mt-7 aspect-[4/5] w-full max-w-[360px] overflow-hidden rounded-[30px] border border-primary/15 bg-white p-2 shadow-[0_20px_50px_-25px_rgba(16,39,36,0.18)]">
-          <div className="absolute inset-2 overflow-hidden rounded-[23px] bg-white">
+        <div className="relative mx-auto mt-7 aspect-[4/5] w-full max-w-[360px] overflow-hidden rounded-[30px] bg-white">
+          <div className="absolute inset-0 overflow-hidden rounded-[30px] bg-white">
             <Image
               src={site.photos.mobile}
               alt={`${site.fullName}, ${site.role.toLowerCase()}`}
