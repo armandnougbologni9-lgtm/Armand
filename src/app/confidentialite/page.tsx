@@ -24,13 +24,14 @@ export default function PrivacyPage() {
       <div>
         <h2>Cookies et mesure d&apos;audience</h2>
         <p>
-          Avec votre accord, ce site utilise Google Analytics pour mesurer sa fréquentation : pages consultées, durée de visite,
-          type d&apos;appareil et pays d&apos;origine. Ces statistiques sont anonymes et servent uniquement à améliorer le site.
+          Après votre accord, le conteneur Google Tag Manager charge les balises de mesure qui y sont configurées. Selon ces
+          réglages, elles peuvent traiter les pages consultées, la durée de visite, le type d&apos;appareil et le pays d&apos;origine.
         </p>
         <p>
-          Aucun cookie de mesure n&apos;est déposé tant que vous n&apos;avez pas cliqué sur « Accepter ». Si vous refusez, le site
-          fonctionne normalement. Votre choix est conservé dans votre navigateur ; vous pouvez le modifier à tout moment avec le
-          lien « Gérer les cookies » en bas de chaque page.
+          Le conteneur ne se charge pas avant votre accord. Si vous le retirez ensuite, les balises Google reçoivent la mise à
+          jour du consentement ; les balises tierces doivent être configurées séparément dans Google Tag Manager. Votre choix
+          est conservé dans votre navigateur ; vous pouvez le modifier à tout moment avec le lien « Gérer les cookies » en bas
+          de chaque page. Le site fonctionne normalement si vous refusez.
         </p>
         <p>Ce site n&apos;utilise aucun cookie publicitaire.</p>
       </div>

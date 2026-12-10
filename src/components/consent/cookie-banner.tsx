@@ -33,8 +33,7 @@ export function CookieBanner() {
         <div className="flex items-start gap-3">
           <Cookie aria-hidden size={22} className="mt-0.5 shrink-0 text-primary" />
           <p className="text-[14px] leading-relaxed text-body md:text-[15px]">
-            Ce site utilise des cookies pour analyser le trafic et améliorer votre expérience. En continuant, vous acceptez
-            notre utilisation des cookies.{" "}
+            La mesure d&apos;audience nécessite votre accord. Vous pouvez refuser et utiliser le site normalement.{" "}
             <Link href="/confidentialite" className="font-medium text-primary underline underline-offset-2 hover:text-primary-hover">
               En savoir plus
             </Link>

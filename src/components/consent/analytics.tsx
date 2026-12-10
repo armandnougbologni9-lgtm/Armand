@@ -5,12 +5,9 @@ import Script from "next/script";
 import { useConsent } from "@/lib/consent";
 
 /**
- * Google Analytics 4, chargé uniquement après « Accepter » dans le bandeau cookies.
- * Identifiant de mesure : variable d'environnement NEXT_PUBLIC_GA_ID (ex. G-ABC123XYZ).
- * Sans identifiant, rien n'est chargé (le bandeau fonctionne quand même).
+ * Le conteneur Google Tag Manager est chargé uniquement après « Accepter ».
  */
-const rawId = process.env.NEXT_PUBLIC_GA_ID ?? "";
-const GA_ID = /^G-[A-Z0-9]+$/.test(rawId) ? rawId : null;
+const GTM_ID = "GTM-5L4555DL";
 
 /** Supprime les cookies _ga déposés par Google Analytics */
 function clearAnalyticsCookies() {
@@ -25,29 +22,35 @@ function clearAnalyticsCookies() {
   }
 }
 
+function updateAnalyticsConsent(value: "granted" | "denied") {
+  const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+  gtag?.("consent", "update", { analytics_storage: value });
+}
+
 export function Analytics() {
   const consent = useConsent();
 
-  // Si le visiteur retire son accord en cours de visite : on coupe la mesure et on efface les cookies
   useEffect(() => {
-    if (!GA_ID) return;
-    const w = window as unknown as Record<string, unknown>;
     if (consent === "denied") {
-      w[`ga-disable-${GA_ID}`] = true;
+      updateAnalyticsConsent("denied");
       clearAnalyticsCookies();
     } else if (consent === "granted") {
-      w[`ga-disable-${GA_ID}`] = false;
+      updateAnalyticsConsent("granted");
     }
   }, [consent]);
 
-  if (!GA_ID || consent !== "granted") return null;
+  if (consent !== "granted") return null;
 
   return (
-    <>
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-      <Script id="ga-init" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
-      </Script>
-    </>
+    <Script id="google-tag-manager" strategy="afterInteractive">
+      {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('consent', 'update', { analytics_storage: 'granted' });
+var googleTagScript = document.createElement('script');
+googleTagScript.async = true;
+googleTagScript.src = 'https://www.googletagmanager.com/gtm.js?id=${GTM_ID}';
+document.head.appendChild(googleTagScript);`}
+    </Script>
   );
 }

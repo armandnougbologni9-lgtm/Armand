@@ -34,18 +34,18 @@ function HeroDesktop() {
       <div className="relative mx-auto grid min-h-[620px] max-w-[1240px] overflow-hidden rounded-[36px] border border-line bg-white shadow-[0_20px_60px_-40px_rgba(18,34,31,0.28)] md:h-[680px] md:grid-cols-[1.05fr_.95fr] lg:h-[740px]">
         <div className="relative z-10 flex flex-col justify-between p-10 md:p-12 lg:p-16">
           <div className="max-w-[620px]">
-            <span className="inline-flex rounded-full border border-primary/15 bg-primary-soft px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+            <span className="hero-intro hero-intro--1 inline-flex rounded-full border border-primary/15 bg-primary-soft px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
               {site.fullName}
             </span>
-            <h1 className="mt-8 font-heading text-5xl font-extrabold leading-[1.08] tracking-tight text-ink lg:text-6xl">
+            <h1 className="hero-intro hero-intro--2 mt-8 font-heading text-5xl font-extrabold leading-[1.08] tracking-tight text-ink lg:text-6xl">
               {site.role}
             </h1>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-body lg:text-lg">
+            <p className="hero-intro hero-intro--3 mt-6 max-w-lg text-base leading-relaxed text-body lg:text-lg">
               {site.mission}
             </p>
             <Link
               href="/contact"
-              className="group mt-8 inline-flex min-h-14 items-center gap-3 rounded-full bg-primary px-7 font-bold text-on-primary shadow-lg shadow-primary/15 transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              className="hero-intro hero-intro--4 group mt-8 inline-flex min-h-14 items-center gap-3 rounded-full bg-primary px-7 font-bold text-on-primary shadow-lg shadow-primary/15 transition-[transform,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
               Discutons de votre projet
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
@@ -65,7 +65,7 @@ function HeroDesktop() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-primary transition-colors hover:border-primary hover:bg-primary hover:text-on-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-primary transition-[transform,background-color,color,border-color] duration-300 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-on-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                 >
                   <Icon />
                 </a>
@@ -75,7 +75,8 @@ function HeroDesktop() {
         </div>
 
         <div className="relative min-h-[520px] overflow-hidden bg-white md:min-h-0">
-          <div className="absolute inset-4 overflow-hidden rounded-[28px] bg-white">
+          <div aria-hidden className="hero-portrait-halo absolute inset-4 rounded-[28px]" />
+          <div className="hero-portrait-enter absolute inset-4 overflow-hidden rounded-[28px] bg-transparent">
             <Image
               src={site.photos.desktop}
               alt={`${site.fullName}, ${site.role.toLowerCase()}`}
@@ -105,18 +106,19 @@ function HeroMobile() {
   return (
     <section className="block px-5 pb-10 pt-5 md:hidden">
       <div className="mx-auto max-w-[440px]">
-        <p className="text-center text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+        <p className="hero-intro hero-intro--1 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
           {site.fullName}
         </p>
-        <h1 className="mt-3 text-center font-heading text-[clamp(2rem,8vw,2.7rem)] font-extrabold leading-[1.08] tracking-tight text-ink">
+        <h1 className="hero-intro hero-intro--2 mt-3 text-center font-heading text-[clamp(2rem,8vw,2.7rem)] font-extrabold leading-[1.08] tracking-tight text-ink">
           {site.role}
         </h1>
-        <p className="mx-auto mt-4 max-w-[380px] text-center text-sm leading-relaxed text-body">
+        <p className="hero-intro hero-intro--3 mx-auto mt-4 max-w-[380px] text-center text-sm leading-relaxed text-body">
           {site.mission}
         </p>
 
-        <div className="relative mx-auto mt-7 aspect-[3/5] w-full max-w-[360px] overflow-visible rounded-[30px] bg-white">
-          <div className="absolute inset-0 overflow-hidden rounded-[30px] bg-white">
+        <div className="relative mx-auto mt-7 aspect-[7/10] w-full max-w-[360px] overflow-visible rounded-[30px] bg-white">
+          <div aria-hidden className="hero-portrait-halo absolute inset-0 rounded-[30px]" />
+          <div className="hero-portrait-enter absolute inset-0 overflow-hidden rounded-[30px] bg-transparent">
             <Image
               src={site.photos.mobile}
               alt={`${site.fullName}, ${site.role.toLowerCase()}`}
@@ -132,7 +134,7 @@ function HeroMobile() {
         <div className="mt-7 flex flex-col items-center gap-5">
           <Link
             href="/contact"
-            className="group inline-flex min-h-14 items-center gap-3 rounded-full bg-primary px-7 font-bold text-on-primary shadow-lg shadow-primary/15 transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            className="hero-intro hero-intro--4 group inline-flex min-h-14 items-center gap-3 rounded-full bg-primary px-7 font-bold text-on-primary shadow-lg shadow-primary/15 transition-[transform,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
             Discutons de votre projet
             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />

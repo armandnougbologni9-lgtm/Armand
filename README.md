@@ -72,18 +72,11 @@ Le fichier **`src/lib/data.ts`** contient :
 - les **témoignages** clients : la section reste masquée tant que la liste est vide ;
 - la **FAQ** et les **technologies** affichées.
 
-## 5. Statistiques de visite — Google Analytics (facultatif)
+## 5. Mesure d'audience — Google Tag Manager
 
-Le bandeau cookies est déjà en place. Google Analytics ne se charge que si le visiteur clique sur « Accepter ».
-
-1. Crée une propriété sur https://analytics.google.com (plateforme **Web**) et copie ton **ID de mesure** (`G-XXXXXXXXXX`).
-2. Crée un fichier **`.env.local`** à la racine du projet contenant :
-   ```
-   NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
-   ```
-3. Redémarre `npm run dev`.
-
-Sans cet identifiant, le site fonctionne normalement, sans aucune mesure d'audience.
+Le conteneur `GTM-5L4555DL` est intégré au site et ne se charge qu'après le clic sur « Accepter » dans le bandeau cookies.
+Configure les balises de mesure et leurs exigences de consentement dans Google Tag Manager, puis publie le conteneur.
+Pour remplacer l'identifiant du conteneur, modifie `GTM_ID` dans `src/components/consent/analytics.tsx`.
 
 ## 6. Mettre le site en ligne (gratuit avec Vercel)
 
@@ -97,7 +90,7 @@ Sans cet identifiant, le site fonctionne normalement, sans aucune mesure d'audie
    git push -u origin main
    ```
 2. Va sur https://vercel.com, connecte-toi avec GitHub, clique sur **Add New → Project** et choisis ton dépôt.
-3. Si tu utilises Google Analytics, ajoute la variable `NEXT_PUBLIC_GA_ID` dans **Settings → Environment Variables**.
+3. Vérifie que le conteneur Google Tag Manager et ses balises sont publiés.
 4. Clique sur **Deploy**. Ton site est en ligne en 1 à 2 minutes.
 
 ## Commandes utiles

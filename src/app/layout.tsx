@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Nunito } from "next/font/google";
+import { Caveat, Inter, Manrope } from "next/font/google";
 import { Analytics } from "@/components/consent/analytics";
 import { CookieBanner } from "@/components/consent/cookie-banner";
 import { FloatingChat } from "@/components/layout/floating-chat";
@@ -8,16 +8,20 @@ import { Header } from "@/components/layout/header";
 import { brandName, site } from "@/lib/site";
 import "./globals.css";
 
-const nunito = Nunito({
-  variable: "--font-nunito-src",
+const manrope = Manrope({
+  variable: "--font-manrope-src",
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800", "900"],
 });
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat-src",
+const inter = Inter({
+  variable: "--font-inter-src",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+});
+
+const caveat = Caveat({
+  variable: "--font-signature-src",
+  subsets: ["latin"],
+  weight: "700",
 });
 
 export const metadata: Metadata = {
@@ -41,13 +45,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#183D39",
+  themeColor: "#84CC16",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${nunito.variable} ${montserrat.variable}`}>
+    <html lang="fr" className={`${manrope.variable} ${inter.variable} ${caveat.variable}`}>
       <body className="flex min-h-screen flex-col bg-white">
         {/* Sans JavaScript, les blocs animés restent visibles */}
         <noscript>

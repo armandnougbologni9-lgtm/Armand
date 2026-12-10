@@ -15,14 +15,14 @@ import {
    Catégories (une couleur par catégorie, utilisée par les filtres)
    ------------------------------------------------------------------ */
 export const categories = {
-  "site-vitrine": { label: "Site vitrine", color: "#183D39" },
-  "e-commerce": { label: "E-commerce", color: "#35584F" },
-  "application-web": { label: "Application web", color: "#41584D" },
-  "landing-page": { label: "Landing page", color: "#79543C" },
-  lms: { label: "LMS", color: "#705656" },
-  formation: { label: "Formation", color: "#526A5E" },
-  maintenance: { label: "Maintenance", color: "#596761" },
-  design: { label: "Design", color: "#756744" },
+  "site-vitrine": { label: "Site vitrine", color: "#3B82F6" },
+  "e-commerce": { label: "E-commerce", color: "#10B981" },
+  "application-web": { label: "Application web", color: "#8B5CF6" },
+  "landing-page": { label: "Landing page", color: "#F59E0B" },
+  lms: { label: "LMS", color: "#EC4899" },
+  formation: { label: "Formation", color: "#14B8A6" },
+  maintenance: { label: "Maintenance", color: "#64748B" },
+  design: { label: "Design", color: "#E8531E" },
 } as const;
 
 export type CategoryKey = keyof typeof categories;

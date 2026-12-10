@@ -14,7 +14,7 @@ import type { Group } from "three";
 type Palette = { main: string; deep: string; metal: string; sparkle: string };
 
 /** Couleurs de secours ; les vraies valeurs viennent des variables --scene-* de globals.css */
-const DEFAULT_PALETTE: Palette = { main: "#C3B99A", deep: "#183D39", metal: "#E8E6DC", sparkle: "#E8E6DC" };
+const DEFAULT_PALETTE: Palette = { main: "#84CC16", deep: "#3F6212", metal: "#ECFCCB", sparkle: "#D9F99D" };
 
 function readPalette(): Palette {
   const css = getComputedStyle(document.documentElement);

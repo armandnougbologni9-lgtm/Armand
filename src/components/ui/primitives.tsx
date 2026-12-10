@@ -4,15 +4,15 @@ import type { ReactNode } from "react";
 import { brandName, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-/** Logo texte : « Prénom » vert foncé + « dev » vert citron */
+/** Logo texte avec signature EMA décorative */
 export function Logo({ className }: { className?: string }) {
   return (
-    <Link href="/" aria-label={`${brandName} — signature EMA`} className={cn("inline-flex items-center gap-2 font-heading text-xl font-black tracking-tighter text-ink", className)}>
+    <Link href="/" aria-label={`${brandName} — signature EMA`} className={cn("inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-heading text-xl font-black tracking-tighter text-ink", className)}>
       <span>
         {site.brand.start}{" "}
         <span className="text-primary">{site.brand.end}</span>
       </span>
-      <span aria-hidden className="border-l border-primary/25 pl-2 text-[9px] font-extrabold tracking-[0.18em] text-primary">
+      <span aria-hidden className="border-l border-primary/25 pl-2 font-signature text-lg font-bold leading-none tracking-normal text-primary">
         EMA
       </span>
     </Link>
