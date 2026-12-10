@@ -13,8 +13,8 @@ const EMAIL = "";
 const TELEPHONE = "0190144700"; // tel qu'affiché sur le site
 const WHATSAPP = "2290190144700"; // même numéro, format international sans « + » ni espaces
 const VILLE = "Abomey-Calavi, Bénin";
-// Ta photo : PNG détouré (fond transparent), cadré en buste, ~1200 × 1300 px, à mettre dans public/images/
-const PHOTO = "/images/ma-photo-detouree.png";
+// Ta photo : PNG détouré avec fond transparent, à mettre dans public/images/
+const PHOTO = "/images/ma-photo2-detouree.png";
 const RESEAUX = {
   facebook: "https://www.facebook.com/",
   instagram: "https://www.instagram.com/",

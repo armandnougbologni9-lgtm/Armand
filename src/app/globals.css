@@ -92,6 +92,15 @@ body {
   to { opacity: 1; transform: scale(1); }
 }
 
+@keyframes tech-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.tech-float {
+  animation: tech-float 5s ease-in-out infinite;
+}
+
 /* Lignes qui se dessinent une fois (arbre des technologies, aperçu des écrans).
    Les tracés animés portent pathLength="100". */
 @keyframes draw-line {

@@ -39,7 +39,7 @@ export default function AboutPage() {
                   alt={`${site.fullName}, ${site.role.toLowerCase()}`}
                   fill
                   sizes="(max-width: 1024px) 90vw, 460px"
-                  className="object-cover object-[center_18%]"
+                  className="object-contain object-center"
                 />
               </div>
             <div className="absolute bottom-5 left-5 rounded-xl border border-white/20 bg-primary/90 px-5 py-3 text-white">

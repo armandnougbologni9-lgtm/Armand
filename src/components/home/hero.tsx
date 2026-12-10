@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "@/components/ui/social-icons";
+import { TechLogo } from "@/components/ui/primitives";
+import { techIconUrl } from "@/lib/data";
 import { site } from "@/lib/site";
 
 const socials = [
@@ -9,6 +11,13 @@ const socials = [
   { href: site.socials.instagram, label: "Instagram", Icon: InstagramIcon },
   { href: site.socials.facebook, label: "Facebook", Icon: FacebookIcon },
 ];
+
+const floatingTechnologies = [
+  { name: "WordPress", icon: "wordpress", color: "21759B", position: "left-[5%] top-[50%]" },
+  { name: "React", icon: "react", color: "61DAFB", position: "right-[5%] top-[57%]" },
+  { name: "Supabase", icon: "supabase", color: "3ECF8E", position: "left-[5%] bottom-[22%]" },
+  { name: "Node.js", icon: "nodedotjs", color: "339933", position: "right-[5%] bottom-[10%]" },
+] as const;
 
 export function Hero() {
   return (
@@ -73,9 +82,10 @@ function HeroDesktop() {
               fill
               loading="eager"
               sizes="(max-width: 1240px) 45vw, 560px"
-              className="object-cover object-[center_18%]"
+              className="object-contain object-center"
             />
           </div>
+          <FloatingTechLogos />
         </div>
       </div>
     </section>
@@ -105,7 +115,7 @@ function HeroMobile() {
           {site.mission}
         </p>
 
-        <div className="relative mx-auto mt-7 aspect-[4/5] w-full max-w-[360px] overflow-hidden rounded-[30px] bg-white">
+        <div className="relative mx-auto mt-7 aspect-[3/5] w-full max-w-[360px] overflow-visible rounded-[30px] bg-white">
           <div className="absolute inset-0 overflow-hidden rounded-[30px] bg-white">
             <Image
               src={site.photos.mobile}
@@ -113,9 +123,10 @@ function HeroMobile() {
               fill
               loading="eager"
               sizes="(max-width: 440px) 90vw, 360px"
-              className="object-cover object-[center_18%]"
+              className="object-contain object-center"
             />
           </div>
+          <FloatingTechLogos />
         </div>
 
         <div className="mt-7 flex flex-col items-center gap-5">
@@ -141,6 +152,22 @@ function MobileStat({ label, value }: { label: string; value: string }) {
     <div className="min-w-[130px] rounded-2xl border border-line-soft bg-surface px-4 py-3">
       <span className="text-[10px] font-bold uppercase tracking-widest text-body">{label}</span>
       <div className="mt-0.5 font-heading text-2xl font-extrabold text-ink">{value}</div>
+    </div>
+  );
+}
+
+function FloatingTechLogos() {
+  return (
+    <div className="pointer-events-none absolute inset-0 z-10">
+      {floatingTechnologies.map(({ name, icon, color, position }, index) => (
+        <span
+          key={name}
+          className={`tech-float absolute flex h-10 w-10 items-center justify-center rounded-full border border-line-soft bg-white shadow-[0_8px_24px_rgba(18,34,31,0.14)] md:h-12 md:w-12 ${position}`}
+          style={{ animationDelay: `${index * 0.6}s` }}
+        >
+          <TechLogo src={techIconUrl(icon, color)} alt={name} className="h-5 w-5 md:h-6 md:w-6" />
+        </span>
+      ))}
     </div>
   );
 }
