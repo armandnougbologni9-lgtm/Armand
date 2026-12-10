@@ -112,20 +112,23 @@ export function Technologies() {
 /* ---------------- Chiffres clés ---------------- */
 export function Stats() {
   const stats = [
-    { value: site.stats.years, label: "Ans d'expérience" },
-    { value: site.stats.projects, label: "Projets livrés" },
+    { value: site.stats.years, label: site.stats.years === 1 ? "An d'expérience" : "Ans d'expérience" },
+    { value: site.stats.projects, label: "Projets" },
     { value: site.stats.clients, label: "Clients satisfaits" },
-  ];
+  ].filter((stat) => stat.value > 0);
+
+  if (stats.length === 0) return null;
+
   return (
     <section className="bg-white pb-16">
       <div className="mx-auto max-w-[1200px] px-6 md:px-12">
         <Reveal>
           <div className="rounded-[24px] border border-line-soft bg-surface px-6 py-10 md:py-12">
-            <div className="grid grid-cols-2 gap-y-8 text-center md:grid-cols-3 md:gap-y-0">
+            <div className={`grid grid-cols-2 gap-y-8 text-center md:gap-y-0 ${stats.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
               {stats.map((s, i) => (
                 <div key={s.label} className={i > 0 ? "md:border-l md:border-line md:px-4" : "md:px-4"}>
                   <span className="font-heading text-4xl font-bold text-primary md:text-5xl">
-                    <CountUp value={s.value} />
+                    <CountUp value={s.value} suffix="" />
                   </span>
                   <p className="mt-2 text-[15px] text-body">{s.label}</p>
                 </div>

@@ -45,7 +45,7 @@ export function Reveal({
       data-reveal
       style={{ transitionDelay: `${delay}ms` }}
       className={cn(
-        "transition-all duration-700 ease-out",
+        "transition-all duration-500 ease-out",
         inView ? "translate-y-0 scale-100 opacity-100" : variant === "up" ? "translate-y-8 opacity-0" : "scale-95 opacity-0",
         className,
       )}

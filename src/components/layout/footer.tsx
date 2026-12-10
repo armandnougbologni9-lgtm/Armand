@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Briefcase, Mail, Phone } from "lucide-react";
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "@/components/ui/social-icons";
 import { CookieSettingsButton } from "@/components/consent/cookie-banner";
+import { Logo } from "@/components/ui/primitives";
 import { brandName, footerLinks, site } from "@/lib/site";
 
 const socials = [
@@ -22,10 +23,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1240px] px-6 md:px-[60px]">
         <div className="flex flex-col gap-12 md:flex-row md:justify-between md:gap-8">
           <div className="md:w-[40%]">
-            <Link href="/" className="font-heading text-2xl font-bold tracking-tight">
-              <span className="text-ink">{site.brand.start}</span>{" "}
-              <span className="text-primary">{site.brand.end}</span>
-            </Link>
+            <Logo className="text-2xl" />
             <p className="mt-4 max-w-[340px] text-sm leading-relaxed text-gray-500">
               {site.mission} Votre partenaire pour une présence en ligne qui vous démarque.
             </p>
@@ -79,7 +77,7 @@ export function Footer() {
       {/* Nom de marque géant en filigrane */}
       <div className="mt-10 overflow-hidden" aria-hidden>
         <p className="ghost-text bg-gradient-to-b from-primary/20 to-primary/5 text-center font-heading text-[80px] font-extrabold leading-none md:text-[120px] lg:text-[180px]">
-          {brandName}
+          EMA
         </p>
       </div>
 

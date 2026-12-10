@@ -5,7 +5,7 @@ import { PageHero } from "@/components/ui/primitives";
 import { projects } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: `Portfolio — ${projects.length} projets web livrés`,
+  title: `Portfolio — ${projects.length} projets numériques`,
   description: "Une vitrine claire, filtrable et rapide pour explorer mes projets web.",
 };
 

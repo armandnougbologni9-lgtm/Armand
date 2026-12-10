@@ -92,11 +92,10 @@ const activity = [
 function ActivityFeed() {
   return (
     <div className="absolute inset-0 overflow-hidden bg-gradient-to-b from-gray-50/50 to-transparent px-8 pt-8">
-      <div className="flex animate-scroll-up flex-col gap-3 group-hover:[animation-play-state:paused]">
-        {[...activity, ...activity].map((item, i) => (
+      <div className="flex flex-col gap-3">
+        {activity.slice(0, 4).map((item, i) => (
           <div
             key={i}
-            aria-hidden={i >= activity.length}
             className="flex items-center gap-4 rounded-2xl border border-white bg-white/60 px-5 py-3.5 shadow-[0_2px_15px_rgba(0,0,0,0.03)] backdrop-blur-sm transition-all hover:bg-white hover:shadow-[0_4px_20px_rgba(0,0,0,0.05)]"
           >
             <div className={`h-2.5 w-2.5 shrink-0 rounded-full shadow-inner ${item.dot}`} />
@@ -141,8 +140,7 @@ function PreviewHub() {
 
       <div className="absolute z-20 -translate-x-1/2 -translate-y-1/2" style={{ left: `${hub.x}%`, top: `${hub.y}%` }}>
         <div className="relative">
-          <div className="absolute inset-0 animate-ping rounded-3xl bg-primary/15 opacity-40" />
-          <div className="relative flex h-20 w-20 animate-hub-pulse items-center justify-center rounded-3xl bg-gradient-to-br from-primary to-primary-light text-on-primary shadow-[0_20px_40px_-8px_color-mix(in_srgb,var(--color-primary)_35%,transparent)]">
+          <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-primary to-primary-light text-on-primary shadow-[0_20px_40px_-8px_color-mix(in_srgb,var(--color-primary)_25%,transparent)]">
             <MonitorSmartphone size={32} />
           </div>
         </div>
@@ -187,8 +185,8 @@ function ChatPreview() {
         </div>
       </div>
       <div className="flex flex-1 flex-col overflow-hidden px-8 pt-6">
-        <div className="flex animate-chat-sequence flex-col gap-4">
-          {messages.map((m, i) =>
+        <div className="flex flex-col gap-3">
+          {messages.slice(0, 4).map((m, i) =>
             m.from === "client" ? (
               <div
                 key={i}

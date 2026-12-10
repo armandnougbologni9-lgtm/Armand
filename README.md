@@ -1,6 +1,6 @@
 # Portfolio — Créateur de sites internet
 
-Modèle de site portfolio prêt à l'emploi (Next.js 16 + Tailwind CSS 4), aux couleurs blanc & vert citron.
+Modèle de site portfolio prêt à l'emploi (Next.js 16 + Tailwind CSS 4), en verdigris profond, champagne minéral et ivoire.
 Pages incluses : **Accueil, Services, Portfolio, À propos, Contact**, mentions légales et confidentialité,
 avec bandeau cookies et mesure d'audience Google Analytics (facultative).
 

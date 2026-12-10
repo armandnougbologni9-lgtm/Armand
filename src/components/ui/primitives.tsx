@@ -1,15 +1,20 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { site } from "@/lib/site";
+import { brandName, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /** Logo texte : « Prénom » vert foncé + « dev » vert citron */
 export function Logo({ className }: { className?: string }) {
   return (
-    <Link href="/" className={cn("font-heading text-xl font-black tracking-tighter text-ink", className)}>
-      {site.brand.start}{" "}
-      <span className="text-primary">{site.brand.end}</span>
+    <Link href="/" aria-label={`${brandName} — signature EMA`} className={cn("inline-flex items-center gap-2 font-heading text-xl font-black tracking-tighter text-ink", className)}>
+      <span>
+        {site.brand.start}{" "}
+        <span className="text-primary">{site.brand.end}</span>
+      </span>
+      <span aria-hidden className="border-l border-primary/25 pl-2 text-[9px] font-extrabold tracking-[0.18em] text-primary">
+        EMA
+      </span>
     </Link>
   );
 }

@@ -54,7 +54,6 @@ export function ServiceCard({ service }: { service: Service }) {
 }
 
 export function ProjectCard({ project }: { project: Project }) {
-  const { color } = categories[project.category];
   const content = (
     <>
       <div className="relative aspect-[16/10] overflow-hidden rounded-[20px]">
@@ -67,23 +66,17 @@ export function ProjectCard({ project }: { project: Project }) {
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
         ) : (
-          <div
-            className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
-            style={{ background: `radial-gradient(120% 90% at 0% 0%, ${color}33 0%, transparent 60%), linear-gradient(135deg, #FAFAFA 0%, ${color}22 100%)` }}
-          >
-            {/* Mini maquette de navigateur */}
-            <div className="absolute inset-x-[12%] bottom-0 top-[18%] rounded-t-2xl border border-white bg-white/80 shadow-[0_10px_30px_rgba(0,0,0,0.06)] backdrop-blur">
-              <div className="flex gap-1.5 border-b border-line-faint px-4 py-3">
-                <span className="h-2 w-2 rounded-full bg-[#F87171]" />
-                <span className="h-2 w-2 rounded-full bg-[#FBBF24]" />
-                <span className="h-2 w-2 rounded-full bg-[#34D399]" />
-              </div>
-              <div className="space-y-2 p-4">
-                <div className="h-2.5 w-1/2 rounded-full" style={{ backgroundColor: `${color}55` }} />
-                <div className="h-2 w-3/4 rounded-full bg-line" />
-                <div className="h-2 w-2/3 rounded-full bg-line" />
-                <div className="mt-3 h-6 w-1/3 rounded-full" style={{ backgroundColor: color }} />
-              </div>
+          <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-br from-primary-soft via-surface-alt to-primary-cream/35 p-6 transition-colors duration-500 group-hover:from-primary-cream/50 sm:p-8">
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
+              Aperçu du projet
+            </span>
+            <div>
+              <p className="font-heading text-2xl font-extrabold leading-tight text-ink sm:text-3xl">
+                {project.title}
+              </p>
+              <p className="mt-2 text-[11px] font-semibold uppercase tracking-wider text-body">
+                Capture réelle à ajouter
+              </p>
             </div>
           </div>
         )}
@@ -108,10 +101,10 @@ export function ProjectCard({ project }: { project: Project }) {
   );
 
   const className =
-    "group block h-full rounded-[28px] border border-line bg-white p-3 shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_45px_-12px_rgba(0,0,0,0.12)]";
+    "group block h-full rounded-[28px] border border-line bg-white p-3 shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_45px_-12px_rgba(0,0,0,0.12)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
   return project.url ? (
-    <a href={project.url} target="_blank" rel="noopener noreferrer" className={className}>
+    <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Ouvrir le projet ${project.title} dans un nouvel onglet`} className={className}>
       {content}
     </a>
   ) : (

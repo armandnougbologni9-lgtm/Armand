@@ -32,17 +32,18 @@ export default function AboutPage() {
       <section className="bg-white py-12 md:py-20">
         <div className="mx-auto grid max-w-[1200px] items-center gap-14 px-6 md:px-12 lg:grid-cols-2">
           <Reveal>
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden rounded-[40px] border-[10px] border-primary/10">
-              <div
-                aria-hidden
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "radial-gradient(70% 55% at 30% 75%, #D9F99D 0%, rgba(190,242,100,0.85) 30%, rgba(190,242,100,0) 75%), linear-gradient(140deg, #0B1A04 0%, #1A2E05 35%, #65A30D 100%)",
-                }}
-              />
-              <Image src={site.photos.desktop} alt={site.fullName} fill sizes="(max-width: 1024px) 90vw, 460px" className="object-contain object-bottom" />
-              <div className="absolute bottom-6 left-6 rounded-2xl border border-white/20 bg-white/15 px-5 py-3 text-white backdrop-blur-md">
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden rounded-[32px] border border-primary/15 bg-white p-2">
+              <div aria-hidden className="absolute inset-2 rounded-[24px] border border-primary/10" />
+              <div className="absolute inset-2 overflow-hidden rounded-[24px] bg-white">
+                <Image
+                  src={site.photos.desktop}
+                  alt={`${site.fullName}, ${site.role.toLowerCase()}`}
+                  fill
+                  sizes="(max-width: 1024px) 90vw, 460px"
+                  className="object-cover object-[center_18%]"
+                />
+              </div>
+            <div className="absolute bottom-5 left-5 rounded-xl border border-white/20 bg-primary/90 px-5 py-3 text-white">
                 <p className="font-heading text-lg font-black">{site.fullName}</p>
                 <p className="text-[11px] font-bold uppercase tracking-widest text-white/80">{site.location}</p>
               </div>
