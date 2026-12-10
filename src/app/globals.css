@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens
+   ------------------------------------------------------------------ */
+/* Charte « Blanc & vert citron ». `@theme static` (et non `inline`) : les classes utilisent
+   var(--color-…), donc changer une valeur ici met tout le site à jour. */
+@theme static {
+  --color-primary: #84cc16;
+  --color-primary-hover: #65a30d;
+  --color-primary-light: #bef264;
+  --color-primary-soft: #f7fee7;
+  --color-primary-cream: #ecfccb;
+  /* Texte posé sur le vert citron (le blanc y serait illisible) */
+  --color-on-primary: #1a2e05;
+
+  --color-ink: #1a2e05;
+  --color-ink-deep: #0f1a03;
+  --color-body: #57604f;
+  --color-body-alt: #5f6b55;
+  --color-faint: #9ca3af;
+
+  --color-line: #e5e7eb;
+  --color-line-soft: #f0f0f0;
+  --color-line-faint: #f3f4f6;
+  --color-surface: #fafaf9;
+  --color-surface-alt: #f9fbf5;
+}
+
+@theme inline {
+  --font-heading: var(--font-nunito-src), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-montserrat-src), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-scroll-up: scroll-up 32s linear infinite;
+  --animate-chat-sequence: chat-sequence 16s ease-in-out infinite;
+  --animate-hub-pulse: hub-pulse 3s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  --animate-slide-in-right: slide-in-right 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slide-in-left: slide-in-left 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-cookie-in: cookie-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Couleurs décoratives hors Tailwind (dégradé du hero, scène 3D, flèche animée) */
+:root {
+  --hero-gradient: radial-gradient(55% 50% at 27% 70%, #D9F99D 0%, rgba(190,242,100,0.85) 28%, rgba(190,242,100,0) 72%), linear-gradient(115deg, #0B1A04 0%, #1A2E05 32%, #3F6212 64%, #65A30D 100%);
+  --accent-stop-1: #D9F99D;
+  --accent-stop-2: #BEF264;
+  --accent-stop-3: #84CC16;
+  --scene-main: #84CC16;
+  --scene-deep: #3F6212;
+  --scene-metal: #ECFCCB;
+  --scene-sparkle: #D9F99D;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+/* ------------------------------------------------------------------
+   Keyframes
+   ------------------------------------------------------------------ */
+@keyframes scroll-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+@keyframes chat-sequence {
+  0%, 14% { transform: translateY(0); }
+  18%, 32% { transform: translateY(-60px); }
+  36%, 50% { transform: translateY(-120px); }
+  54%, 68% { transform: translateY(-180px); }
+  72%, 86% { transform: translateY(-240px); }
+  90%, 100% { transform: translateY(0); }
+}
+
+@keyframes hub-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 20px color-mix(in srgb, var(--color-primary) 15%, transparent); }
+  50% { transform: scale(1.03); box-shadow: 0 0 40px color-mix(in srgb, var(--color-primary) 30%, transparent); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes cookie-in {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Lignes qui se dessinent en boucle (arbre des technologies, hub).
+   Les tracés animés portent pathLength="100". */
+@keyframes draw-line {
+  0% { stroke-dashoffset: 100; }
+  60%, 100% { stroke-dashoffset: 0; }
+}
+
+.draw-line {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: draw-line 2.5s ease-out infinite;
+}
+
+/* ------------------------------------------------------------------
+   Utilities
+   ------------------------------------------------------------------ */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.ghost-text {
+  user-select: none;
+  white-space: nowrap;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
