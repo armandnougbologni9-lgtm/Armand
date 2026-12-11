@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: `%s | ${brandName}`,
   },
   description: site.description,
-  keywords: ["création site web", "développeur web", "site vitrine", "application web", "freelance web", "Bénin", "Afrique"],
+  keywords: ["création site web", "créateur de site web", "site vitrine", "application web", "freelance web", "Bénin", "Afrique"],
   authors: [{ name: site.fullName }],
   verification: { google: "muFEvBqvfVzGlAfxNylNsaC4hisEF0_-DFpe7CIjJbc" },
   openGraph: {

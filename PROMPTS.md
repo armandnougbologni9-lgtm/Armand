@@ -78,7 +78,7 @@ Ne touche pas au reste.
 Réécris le texte de ma page À propos (le tableau « about » dans src/lib/site.ts)
 en 3 paragraphes courts, à la première personne, ton chaleureux et professionnel.
 Voici mes informations :
-- Mon parcours : [ex. 3 ans de développement web, formé à ...]
+- Mon parcours : [ex. 3 ans de création de sites web, formé à ...]
 - Ce que je fais : [ex. sites vitrines et boutiques en ligne pour les PME]
 - Mes clients : [ex. commerçants, associations, restaurants]
 - Ce qui me différencie : [ex. suivi personnalisé, réponse en 24 h]

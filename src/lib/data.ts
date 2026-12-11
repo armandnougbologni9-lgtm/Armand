@@ -127,7 +127,7 @@ export const projects: Project[] = [
     client: "Auto-école",
     category: "application-web",
     description: "Plateforme de gestion et de présentation d'une auto-école, avec inscription et suivi des candidats.",
-    tags: ["Développement web", "Gestion administrative"],
+    tags: ["Création de site web", "Gestion administrative"],
     url: "https://edeconduite.netlify.app",
   },
   {

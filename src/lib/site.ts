@@ -27,7 +27,7 @@ export const site = {
   brand: { start: PRENOM, end: "N." },
   fullName: `${PRENOM} ${NOM}`,
   firstName: PRENOM,
-  role: "Développeur Web & Analyste en Gestion",
+  role: "Créateur de site web & Analyste en Gestion",
   location: VILLE,
   url: "https://www.exemple.com", // adresse du site une fois en ligne
 
@@ -53,7 +53,7 @@ export const site = {
   // Texte de la page « À propos » — À REMPLACER par ton histoire
   about: [
     "Mon parcours se construit autour de deux univers complémentaires : la gestion et la technologie.",
-    "Titulaire d'une Licence en Contrôle, Audit et Comptabilité de Gestion, j'ai développé une compréhension des mécanismes organisationnels, financiers et administratifs des entreprises. Mon intérêt pour les technologies m'a progressivement conduit vers le développement web et la conception de solutions numériques.",
+    "Titulaire d'une Licence en Contrôle, Audit et Comptabilité de Gestion, j'ai développé une compréhension des mécanismes organisationnels, financiers et administratifs des entreprises. Mon intérêt pour les technologies m'a progressivement conduit vers la création de sites web et la conception de solutions numériques.",
     "Aujourd'hui, je mets cette double approche au service de projets concrets : digitalisation des activités, développement d'applications web et amélioration des processus de gestion.",
   ],
 
