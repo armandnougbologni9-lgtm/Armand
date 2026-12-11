@@ -113,6 +113,24 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "elegance-mode",
+    title: "ÉLÉGANCE MODE",
+    client: "Marque de vêtements",
+    category: "site-vitrine",
+    description: "Site vitrine élégant présentant l'univers, les collections et la galerie d'une marque de vêtements.",
+    tags: ["Site vitrine", "Design responsive", "Identité visuelle"],
+    url: "https://elegance-mode-prqdou3m2-armandnougbologni9-lgtm.vercel.app",
+  },
+  {
+    slug: "girl-and-the-goat",
+    title: "GIRL & THE GOAT",
+    client: "Restaurant",
+    category: "site-vitrine",
+    description: "Site vitrine éditorial pour un restaurant, avec présentation, menu, galerie, brunch et informations de réservation.",
+    tags: ["Restaurant", "Site vitrine", "Expérience utilisateur"],
+    url: "https://girlandthegoat-qr4l5qz8i-armandnougbologni9-lgtm.vercel.app",
+  },
+  {
     slug: "velrix",
     title: "VELRIX",
     client: "Boutique numérique",
