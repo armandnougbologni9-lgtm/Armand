@@ -27,7 +27,7 @@ export const site = {
   brand: { start: PRENOM, end: "N." },
   fullName: `${PRENOM} ${NOM}`,
   firstName: PRENOM,
-  role: "Créateur de site web & Analyste en Gestion",
+  role: "Créateur de site web",
   location: VILLE,
   url: "https://www.exemple.com", // adresse du site une fois en ligne
 
